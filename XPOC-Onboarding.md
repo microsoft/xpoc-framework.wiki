@@ -13,7 +13,7 @@ The best way to learn about the framework is to try it hands-on.
 
 ### Manifest creation
 
-Create a XPOC manifest for your or your organization’s accounts and content (see this [wiki entry](https://github.com/microsoft/xpoc-framework/wiki/Create-a-XPOC-manifest) and (sample tools demo](https://www.youtube.com/watch?v=OVyOKU8qfQM) for more details):
+Create a XPOC manifest for your or your organization’s accounts and content (see this [wiki entry](https://github.com/microsoft/xpoc-framework/wiki/Create-a-XPOC-manifest) and [sample tools demo](https://www.youtube.com/watch?v=OVyOKU8qfQM) for more details):
 * Using a text editor, following [an example](https://christianpaquin.github.io/xpoc-manifest.json). Review the [framework specification](https://microsoft.github.io/xpoc-framework/xpoc-specification.html) and [platform guidelines](https://microsoft.github.io/xpoc-framework/platforms.html) for manifest content and format.
 * Using the sample [easy manifest creator](https://microsoft.github.io/xpoc-framework/sample-portal/xpoc-ez-creator.html) portal.
 * Using the sample [manifest editor](https://microsoft.github.io/xpoc-framework/sample-portal/xpoc-editor.html) portal.
