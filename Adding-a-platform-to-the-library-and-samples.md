@@ -1,4 +1,4 @@
-Accounts and content from any platforms can be added to XPOC manifest. The reference library and sample tools can however provide a better handling if the platform is known; they can create canonical version of URLs in manifest editing and resource validation, to determine if two resources with different URL variations indeed refer to the same resource.
+Accounts and content from any platforms can be added to XPOC manifest. The reference library and sample tools can however provide a better handling if the platform is known; they can create canonical version of URLs in manifest editing and resource validation to determine if two resources with different URL variations indeed refer to the same resource.
 
 To [contribute](https://github.com/microsoft/xpoc-framework#contributing) a platform to the library, submit a PR with the following changes. If you need help, open an [issue](https://github.com/microsoft/xpoc-framework/issues).
 
@@ -16,15 +16,15 @@ Add the platform to the [guideline document](https://github.com/microsoft/xpoc-f
 
 ## Update the library
 
-Add a class in the [lib/src/platform.ts](https://github.com/microsoft/xpoc-framework/blob/main/lib/src/platform.ts) file that extends the base `Platform` class. In many cases, the base class implementation provides everything you need; you'll only need to define a constructor for the new platform. If the account and content URLs have different or special forms, then some functions will need to be overridden in your implementation. The base class implementation uses these regular expression capture groups and replacement strings in account and content URL parsing and canonicalization
+Add a class in the [lib/src/platform.ts](https://github.com/microsoft/xpoc-framework/blob/main/lib/src/platform.ts) file that extends the base `Platform` class. In many cases, the base class implementation provides everything you need; you'll only need to define a constructor for the new platform. If the account and content URLs have different or special forms, then some functions will need to be overridden in your implementation. The base class implementation uses these regular expression capture groups and replacement strings in account and content URL parsing and canonicalization:
 
 | Property | Replacement string | Regexp capture group |
 | ------------- | ------------- | ------------- |
-| the account name | `${ACCOUNT_STR}` | `<accountName>` |
-| the account type | `${ACCOUNT_TYPE_STR}` | `<accountType>` |
-| the platform unique identifier | `${PUID_STR}` | `<puid>` |
-| the content type | `${CONTENT_TYPE_STR}` | `<type>` |
-| the content title | `${CONTENT_TITLE_STR}` | `<title>` |
+| account name | `${ACCOUNT_STR}` | `<accountName>` |
+| account type | `${ACCOUNT_TYPE_STR}` | `<accountType>` |
+| platform unique identifier | `${PUID_STR}` | `<puid>` |
+| content type | `${CONTENT_TYPE_STR}` | `<type>` |
+| content title | `${CONTENT_TITLE_STR}` | `<title>` |
 
 
 1. Define a constructor with the following parameters:
@@ -32,11 +32,11 @@ Add a class in the [lib/src/platform.ts](https://github.com/microsoft/xpoc-frame
     * `canonicalHostname`: the canonical host name starting with `https`. Does the platform use a subdomain (e.g., `www`)?
     * `accountUrlTemplate`: the template for account URLs, following the hostname and a `/`, using the replacement strings from the table above corresponding to captured groups defined in the `accountRegexStringSuffix` parameter.
     * `contentUrlTemplate`: the template for content URLs, following the hostname and a `/`, using the replacement strings from the table above corresponding to captured groups defined in the `contentRegexStringSuffix` parameter.
-    * `canFetchAccountData`: indicates if the implementation can fetch account URL (true for public resources, false otherwise).
-    * `canFetchContentData`: indicates if the implementation can fetch content URL (true for public resources, false otherwise).
+    * `canFetchAccountData`: indicates if the implementation can fetch account URLs (`true` for public resources, `false` otherwise).
+    * `canFetchContentData`: indicates if the implementation can fetch content URLs (`true` for public resources, `false` otherwise).
     * `regexHostnameString`: a regular expression to parse the platform's hostname URL (include valid subdomains, domain aliases, etc.)
-    * `accountRegexStringSuffix`: a regular expression to parse platform account URLs when appended to the `regexHostnameString`, using the capture group from the table above corresponding to the replace strings defined in the `accountUrlTemplate`.
-    * `contentRegexStringSuffix`: a regular expression to parse platform content URLs when appended to the `regexHostnameString`, using the capture group from the table above corresponding to the replace strings defined in the `accountUrlTemplate`.
+    * `accountRegexStringSuffix`: a regular expression to parse platform account URLs when appended to the `regexHostnameString`, using the capture groups from the table above corresponding to the replace strings defined in the `accountUrlTemplate`.
+    * `contentRegexStringSuffix`: a regular expression to parse platform content URLs when appended to the `regexHostnameString`, using the capture groups from the table above corresponding to the replace strings defined in the `contentUrlTemplate`.
 2. Optionally override `canonicalizeAccountName`. If the platform has a `@` in front of account names, it is recommended not to put the `@` in the XPOC manifest; you can set `canonicalizeAccountName = trimAndRemoveAtPrefix;` in the class implementation. 
 3. Optionally override the `filterType` function to either return the default content type, or to return the right `ContentType` value for the parsed `<type>` captured group.
 4. Override `getAccountData` if `canFetchAccountData` is set to `true`.
