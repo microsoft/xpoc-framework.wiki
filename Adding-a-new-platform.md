@@ -46,16 +46,19 @@ Finally, add the class to the `Platforms` object's `platforms` array.
 
 ## Update the tests
 
-Update the following files:
-* [lib/src/platform.test.ts](https://github.com/microsoft/xpoc-framework/blob/main/lib/src/platform.test.ts): add the platform to the import statement and add platform test data to the `platformTestDataArray` array and the platform operations tests.
+Update the following files in `lib`:
+* [src/platform.test.ts](https://github.com/microsoft/xpoc-framework/blob/main/lib/src/platform.test.ts): add the platform to the import statement and add platform test data to the `platformTestDataArray` array and the platform operations tests.
 * [testdata/testmanifest.json](https://github.com/microsoft/xpoc-framework/blob/main/lib/testdata/testmanifest.json): add a test platform account and content object in the respective array.
+* [src/manifest.test.ts](https://github.com/microsoft/xpoc-framework/blob/main/lib/src/manifest.test.ts): update the "load manifest from file" test reflecting the changes to the `testmanifest.json` (expected number of accounts and content items).
 
 ## Update the samples
 
-Update the following files in `samples/client-side-html/public/`:
+Create or update the following files in `samples/client-side-html/public/`:
+* `img/<platform>-logo.svg`: add a 48px by 48px SVG logo for the platform. 
 * [xpoc-editor.html](https://github.com/microsoft/xpoc-framework/blob/main/samples/client-side-html/public/xpoc-editor.html): add the platform to the `supportedPlatforms` array.
 * [xpoc-ez-creator.html](https://github.com/microsoft/xpoc-framework/blob/main/samples/client-side-html/public/xpoc-ez-creator.html): add an object to the `platforms` array, containing the following properties:
     * `show`: set to `false` (`true` is for the most-popular platforms already supported by the tool).
     * `displayName`: the platform display name, can contain spaces.
     * `name`: the platform name, cannot contain spaces.
     * `url`: the platform account URL template with the `${accountReplaceString}` replacement string.
+    * `logo`: the platform logo path: `img/<platform>-logo.svg` 
